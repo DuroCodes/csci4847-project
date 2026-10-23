@@ -5,11 +5,11 @@ A mobile-first prototype that brings records, medications, appointments, and bil
 ## Run it
 
 ```sh
-npm install
-npm run dev        # http://localhost:4321
+bun install
+bun dev        # http://localhost:4321
 ```
 
-Other commands: `npm run build` (static build to `dist/`), `npm run preview`, `npx astro check` (type check).
+Other commands: `bun run build` (static build to `dist/`), `bun preview`, `bunx astro check` (type check).
 
 Demo changes are saved in `localStorage`. To start over, use **Settings → Privacy & data → Reset demo data**.
 
