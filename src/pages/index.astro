@@ -1,0 +1,8 @@
+---
+import AppLayout from '../layouts/app-layout.astro';
+import App from '../components/app';
+---
+
+<AppLayout title="Home">
+  <App screen="home" client:only="react" transition:persist="app" />
+</AppLayout>

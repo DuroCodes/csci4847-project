@@ -1,0 +1,43 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { STORAGE_KEY } from '../lib/store';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Tessera — one place for your health records, medications, appointments, and bills." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} · Tessera</title>
+    <ClientRouter />
+    <script is:inline data-astro-rerun define:vars={{ STORAGE_KEY }}>
+      // Apply saved display preferences before first paint and after every page swap.
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        const p = saved && saved.prefs;
+        if (p) {
+          const root = document.documentElement;
+          root.dataset.text = p.textSize;
+          root.dataset.motion = p.reduceMotion ? 'reduce' : 'auto';
+          root.dataset.contrast = p.highContrast ? 'more' : 'normal';
+          root.dataset.theme = p.theme || 'system';
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

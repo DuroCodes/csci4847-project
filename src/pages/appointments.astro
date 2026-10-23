@@ -1,0 +1,8 @@
+---
+import AppLayout from '../layouts/app-layout.astro';
+import App from '../components/app';
+---
+
+<AppLayout title="Appointments">
+  <App screen="appointments" client:only="react" transition:persist="app" />
+</AppLayout>

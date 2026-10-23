@@ -1,0 +1,30 @@
+[
+  {
+    "date": "2026-10-23",
+    "verb": "redesign",
+    "scope": "multi-page app (all screens)",
+    "genre": "soft/utilitarian",
+    "macrostructure": "ruled-ledger",
+    "theme": "custom (Tessera paper/navy/teal, light-dark)",
+    "fonts": { "display": "Fraunces Variable", "body": "Figtree Variable" },
+    "critique": "P4 H4 E4 S4 R5 V4"
+  },
+  {
+    "date": "2026-10-23",
+    "verb": "redesign",
+    "scope": "multi-page app (all screens)",
+    "brief": "Too much information; make it simple like Robinhood",
+    "genre": "soft/utilitarian",
+    "macrostructure": "quiet-list",
+    "theme": "custom (Tessera paper/navy/teal, light-dark)",
+    "fonts": { "body": "Figtree Variable" },
+    "changes": [
+      "Removed Fraunces; single bold sans",
+      "ListRow: name left, value/status right, one sub line",
+      "Headline number on Home, Billing, claim, and medication pages",
+      "Secondary detail moved into Disclosure rows",
+      "Records filters behind a Filters button; groups preview 3 items",
+      "Billing grouped lists replace filters, tiles, and sidebar"
+    ]
+  }
+]
