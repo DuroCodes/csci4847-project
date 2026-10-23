@@ -1,0 +1,15 @@
+---
+import App from './app';
+import { StaticShell } from './shell/app-shell';
+import type { ScreenId } from '../lib/types';
+
+interface Props {
+  screen: ScreenId;
+}
+
+const { screen } = Astro.props;
+---
+
+<App screen={screen} client:only="react" transition:persist="app">
+  <StaticShell slot="fallback" screen={screen} />
+</App>

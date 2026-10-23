@@ -1,8 +1,8 @@
 ---
 import AppLayout from '../layouts/app-layout.astro';
-import App from '../components/app';
+import AppIsland from '../components/app-island.astro';
 ---
 
 <AppLayout title="Medications">
-  <App screen="medications" client:only="react" transition:persist="app" />
+  <AppIsland screen="medications" />
 </AppLayout>

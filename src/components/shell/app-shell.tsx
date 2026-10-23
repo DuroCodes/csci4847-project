@@ -70,11 +70,60 @@ const usePreferenceAttributes = () => {
 export function AppShell({ screen, children }: { screen: ScreenId; children: ReactNode }) {
   const s = useAppState();
   usePreferenceAttributes();
-  const unread = s.notifications.filter((n) => !n.read).length;
   const conn = connectionSummary(s);
 
   if (!s.signedIn) return <SignedOut />;
 
+  return (
+    <ShellFrame
+      screen={screen}
+      unread={s.notifications.filter((n) => !n.read).length}
+      profile={(placement) => <ProfileMenu placement={placement} />}
+      accounts={
+        <a href="/connections" className="block rounded-lg px-2.5 py-2 text-sm hover:bg-sunken">
+          <span className="block font-medium text-ink">{plural(conn.count, 'account')} connected</span>
+          {conn.issues.length > 0 ? (
+            <span className="mt-0.5 inline-flex items-baseline gap-1 [&>svg]:self-center text-warn">
+              <TriangleAlert className="size-3.5" aria-hidden /> {conn.issues.length} need{conn.issues.length === 1 ? 's' : ''} attention
+            </span>
+          ) : (
+            <span className="text-ink-3">All syncing normally</span>
+          )}
+        </a>
+      }
+    >
+      {children}
+    </ShellFrame>
+  );
+}
+
+/**
+ * Server-rendered stand-in shown until the app mounts, so a full page load paints the shell
+ * immediately. Anything that depends on saved state is left as a same-size placeholder.
+ */
+export function StaticShell({ screen }: { screen: ScreenId }) {
+  return (
+    <ShellFrame
+      screen={screen}
+      profile={(placement) => (
+        <div className={cx('flex min-h-11 items-center', placement === 'up' ? 'px-2 py-1.5' : 'px-1')}>
+          <span className="size-9 rounded-full bg-sunken" />
+        </div>
+      )}
+      accounts={<div className="h-14" />}
+    />
+  );
+}
+
+interface ShellFrameProps {
+  screen: ScreenId;
+  unread?: number;
+  accounts: ReactNode;
+  profile: (placement: 'up' | 'down') => ReactNode;
+  children?: ReactNode;
+}
+
+function ShellFrame({ screen, unread = 0, accounts, profile, children }: ShellFrameProps) {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
       <a
@@ -113,17 +162,8 @@ export function AppShell({ screen, children }: { screen: ScreenId; children: Rea
           </ul>
         </nav>
         <div className="space-y-3 border-t border-line pt-3">
-          <a href="/connections" className="block rounded-lg px-2.5 py-2 text-sm hover:bg-sunken">
-            <span className="block font-medium text-ink">{plural(conn.count, 'account')} connected</span>
-            {conn.issues.length > 0 ? (
-              <span className="mt-0.5 inline-flex items-baseline gap-1 [&>svg]:self-center text-warn">
-                <TriangleAlert className="size-3.5" aria-hidden /> {conn.issues.length} need{conn.issues.length === 1 ? 's' : ''} attention
-              </span>
-            ) : (
-              <span className="text-ink-3">All syncing normally</span>
-            )}
-          </a>
-          <ProfileMenu placement="up" />
+          {accounts}
+          {profile('up')}
         </div>
       </aside>
 
@@ -145,15 +185,19 @@ export function AppShell({ screen, children }: { screen: ScreenId; children: Rea
                 </span>
               )}
             </a>
-            <ProfileMenu placement="down" />
+            {profile('down')}
           </div>
         </header>
 
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 pb-32 pt-6 outline-none sm:px-6 lg:px-10 lg:pb-16 lg:pt-10">
-          {children}
-          <p className="mt-16 max-w-2xl text-xs text-ink-3">
-            Tessera is a prototype. All people, organizations, and records are fictional.
-          </p>
+          {children && (
+            <>
+              {children}
+              <p className="mt-16 max-w-2xl text-xs text-ink-3">
+                Tessera is a prototype. All people, organizations, and records are fictional.
+              </p>
+            </>
+          )}
         </main>
       </div>
 
