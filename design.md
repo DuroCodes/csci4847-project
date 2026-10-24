@@ -19,27 +19,27 @@ Simple and calm, in the spirit of shadcn/ui, Apple, and Robinhood: neutral surfa
 
 The source of truth is `@theme` in `src/styles/global.css`.
 
-| Role | Token |
-| --- | --- |
-| Page / raised / recessed | `canvas`, `surface`, `sunken` |
-| Rules | `line`, `line-strong` |
-| Text | `ink`, `ink-2`, `ink-3` (all AA) |
-| Accent | `accent`, `accent-strong`, `accent-soft`, `accent-line` |
-| Status | `warn`, `danger`, `success`, `info` (+ `-soft`, `-line`) |
-| Elevation | `shadow-card` (1px hint on inputs, buttons, cards), `shadow-pop` (menus, dialogs, toasts) |
+| Role                     | Token                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------- |
+| Page / raised / recessed | `canvas`, `surface`, `sunken`                                                             |
+| Rules                    | `line`, `line-strong`                                                                     |
+| Text                     | `ink`, `ink-2`, `ink-3` (all AA)                                                          |
+| Accent                   | `accent`, `accent-strong`, `accent-soft`, `accent-line`                                   |
+| Status                   | `warn`, `danger`, `success`, `info` (+ `-soft`, `-line`)                                  |
+| Elevation                | `shadow-card` (1px hint on inputs, buttons, cards), `shadow-pop` (menus, dialogs, toasts) |
 
 ## Type and shape
 
 Only Tailwind's standard sizes are used.
 
-| Use | Class |
-| --- | --- |
-| Headline number | `text-5xl font-semibold tracking-tight` |
-| Page title | `text-3xl font-semibold tracking-tight` |
-| Section title | `text-lg font-semibold` |
-| Row title, labels | `text-base` / `text-sm`, `font-medium` |
-| Secondary | `text-sm`, `ink-3` |
-| Fine print | `text-xs`, `ink-3` |
+| Use               | Class                                   |
+| ----------------- | --------------------------------------- |
+| Headline number   | `text-5xl font-semibold tracking-tight` |
+| Page title        | `text-3xl font-semibold tracking-tight` |
+| Section title     | `text-lg font-semibold`                 |
+| Row title, labels | `text-base` / `text-sm`, `font-medium`  |
+| Secondary         | `text-sm`, `ink-3`                      |
+| Fine print        | `text-xs`, `ink-3`                      |
 
 Radii: controls `rounded-lg`, cards and callouts `rounded-xl`, dialogs `rounded-2xl`, badges `rounded-md`.
 
