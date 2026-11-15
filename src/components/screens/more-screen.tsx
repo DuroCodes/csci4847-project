@@ -1,26 +1,56 @@
-import { Bell, CalendarDays, Link2, Settings, TriangleAlert, type LucideIcon } from 'lucide-react';
-import { plural } from '../../lib/format';
-import { connectionSummary, upcomingAppointments } from '../../lib/selectors';
-import { useAppState } from '../../lib/store';
-import { List, ListRow } from '../ui/card';
-import { Page, PageHeader } from '../ui/misc';
+import {
+  Bell,
+  CalendarDays,
+  Link2,
+  Settings,
+  TriangleAlert,
+  type LucideIcon,
+} from "lucide-react";
+import { plural } from "../../lib/format";
+import { connectionSummary, upcomingAppointments } from "../../lib/selectors";
+import { useAppState } from "../../lib/store";
+import { List, ListRow } from "../ui/card";
+import { Page, PageHeader } from "../ui/misc";
 
 export function MoreScreen() {
   const s = useAppState();
   const unread = s.notifications.filter((n) => !n.read).length;
   const conn = connectionSummary(s);
   const upcoming = upcomingAppointments(s).length;
-  const items: { href: string; icon: LucideIcon; label: string; detail: string; warn?: string }[] = [
-    { href: '/appointments', icon: CalendarDays, label: 'Appointments', detail: plural(upcoming, 'upcoming visit') },
+  const items: {
+    href: string;
+    icon: LucideIcon;
+    label: string;
+    detail: string;
+    warn?: string;
+  }[] = [
     {
-      href: '/connections',
-      icon: Link2,
-      label: 'Connections',
-      detail: `${plural(conn.count, 'account')} connected`,
-      warn: conn.issues.length ? `${conn.issues.length} needs attention` : undefined,
+      href: "/appointments",
+      icon: CalendarDays,
+      label: "Appointments",
+      detail: plural(upcoming, "upcoming visit"),
     },
-    { href: '/notifications', icon: Bell, label: 'Notifications', detail: unread ? `${unread} unread` : 'All caught up' },
-    { href: '/settings', icon: Settings, label: 'Settings', detail: 'Profile, display, privacy' },
+    {
+      href: "/connections",
+      icon: Link2,
+      label: "Connections",
+      detail: `${plural(conn.count, "account")} connected`,
+      warn: conn.issues.length
+        ? `${conn.issues.length} needs attention`
+        : undefined,
+    },
+    {
+      href: "/notifications",
+      icon: Bell,
+      label: "Notifications",
+      detail: unread ? `${unread} unread` : "All caught up",
+    },
+    {
+      href: "/settings",
+      icon: Settings,
+      label: "Settings",
+      detail: "Profile, display, privacy",
+    },
   ];
   return (
     <Page>
@@ -32,7 +62,10 @@ export function MoreScreen() {
               key={href}
               href={href}
               leading={
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-sunken text-ink-2" aria-hidden>
+                <span
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-sunken text-ink-2"
+                  aria-hidden
+                >
                   <Icon className="size-[1.125rem]" />
                 </span>
               }

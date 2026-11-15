@@ -1,7 +1,7 @@
-import { useSyncExternalStore } from 'react';
-import { seedNotifications } from '../data/appointments';
-import { seedConnections } from '../data/organizations';
-import { DEMO_NOW, seedPreferences, seedProfile } from '../data/patient';
+import { useSyncExternalStore } from "react";
+import { seedNotifications } from "../data/appointments";
+import { seedConnections } from "../data/organizations";
+import { DEMO_NOW, seedPreferences, seedProfile } from "../data/patient";
 import type {
   Appointment,
   AppNotification,
@@ -12,9 +12,9 @@ import type {
   DiscrepancyState,
   Preferences,
   Profile,
-} from './types';
+} from "./types";
 
-export const STORAGE_KEY = 'tessera-demo-state';
+export const STORAGE_KEY = "tessera-demo-state";
 const VERSION = 3;
 
 export interface AppState {
@@ -38,7 +38,7 @@ export const createInitialState = () => {
     profile: { ...seedProfile },
     prefs: structuredClone(seedPreferences),
     connections: structuredClone(seedConnections),
-    discrepancies: { metoprolol: { status: 'needs-review' } },
+    discrepancies: { metoprolol: { status: "needs-review" } },
     appointments: {},
     requestedAppointments: [],
     cases: {},
@@ -50,7 +50,7 @@ export const createInitialState = () => {
 const initialState = createInitialState();
 let state: AppState = initialState;
 const listeners = new Set<() => void>();
-const isBrowser = typeof window !== 'undefined';
+const isBrowser = typeof window !== "undefined";
 
 const load = () => {
   try {
@@ -59,7 +59,11 @@ const load = () => {
     const parsed = JSON.parse(raw) as AppState;
     if (parsed.version !== VERSION) return null;
     const initial = createInitialState();
-    return { ...initial, ...parsed, prefs: { ...initial.prefs, ...parsed.prefs } };
+    return {
+      ...initial,
+      ...parsed,
+      prefs: { ...initial.prefs, ...parsed.prefs },
+    };
   } catch {
     return null;
   }
@@ -76,7 +80,7 @@ const persist = () => {
 
 if (isBrowser) {
   state = load() ?? initialState;
-  window.addEventListener('storage', (event) => {
+  window.addEventListener("storage", (event) => {
     if (event.key !== STORAGE_KEY) return;
     state = load() ?? createInitialState();
     listeners.forEach((l) => l());
@@ -118,23 +122,41 @@ export const actions = {
   updateDiscrepancy(medId: string, patch: Partial<DiscrepancyState>) {
     setState((s) => ({
       ...s,
-      discrepancies: { ...s.discrepancies, [medId]: { ...(s.discrepancies[medId] ?? { status: 'needs-review' }), ...patch } },
+      discrepancies: {
+        ...s.discrepancies,
+        [medId]: {
+          ...(s.discrepancies[medId] ?? { status: "needs-review" }),
+          ...patch,
+        },
+      },
     }));
   },
 
-  updateAppointment(id: string, patch: (a: AppointmentState) => AppointmentState) {
+  updateAppointment(
+    id: string,
+    patch: (a: AppointmentState) => AppointmentState,
+  ) {
     setState((s) => {
       const current = s.appointments[id] ?? { prepDone: [], questions: [] };
-      return { ...s, appointments: { ...s.appointments, [id]: patch(current) } };
+      return {
+        ...s,
+        appointments: { ...s.appointments, [id]: patch(current) },
+      };
     });
   },
 
   addAppointmentRequest(appt: Appointment) {
-    setState((s) => ({ ...s, requestedAppointments: [appt, ...s.requestedAppointments] }));
+    setState((s) => ({
+      ...s,
+      requestedAppointments: [appt, ...s.requestedAppointments],
+    }));
   },
 
   updateCase(id: string, patch: (o: CaseOverride) => CaseOverride) {
-    setState((s) => ({ ...s, cases: { ...s.cases, [id]: patch(s.cases[id] ?? {}) } }));
+    setState((s) => ({
+      ...s,
+      cases: { ...s.cases, [id]: patch(s.cases[id] ?? {}) },
+    }));
   },
 
   addManualCase(c: BillingCase) {
@@ -150,7 +172,7 @@ export const actions = {
             ...s.connections,
             {
               orgId,
-              status: 'connected',
+              status: "connected",
               connectedOn: DEMO_NOW,
               lastSynced: DEMO_NOW,
               recordCount: 0,
@@ -162,11 +184,19 @@ export const actions = {
   },
 
   markNotification(id: string, read: boolean) {
-    setState((s) => ({ ...s, notifications: s.notifications.map((n) => (n.id === id ? { ...n, read } : n)) }));
+    setState((s) => ({
+      ...s,
+      notifications: s.notifications.map((n) =>
+        n.id === id ? { ...n, read } : n,
+      ),
+    }));
   },
 
   markAllNotificationsRead() {
-    setState((s) => ({ ...s, notifications: s.notifications.map((n) => ({ ...n, read: true })) }));
+    setState((s) => ({
+      ...s,
+      notifications: s.notifications.map((n) => ({ ...n, read: true })),
+    }));
   },
 
   updateProfile(patch: Partial<Profile>) {

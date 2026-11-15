@@ -1,13 +1,23 @@
-import { ChevronRight, type LucideIcon } from 'lucide-react';
-import type { HTMLAttributes, ReactNode } from 'react';
-import { cx } from '../../lib/format';
-import type { Tone } from '../../lib/types';
-import { toneText } from './status';
+import { ChevronRight, type LucideIcon } from "lucide-react";
+import type { HTMLAttributes, ReactNode } from "react";
+import { cx } from "../../lib/format";
+import type { Tone } from "../../lib/types";
+import { toneText } from "./status";
 
 /** A bordered container for self-contained objects (a calendar, a document). Page sections use `Section`. */
-export function Card({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
+export function Card({
+  className,
+  children,
+  ...rest
+}: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cx('rounded-xl border border-line bg-surface shadow-card', className)} {...rest}>
+    <div
+      className={cx(
+        "rounded-xl border border-line bg-surface shadow-card",
+        className,
+      )}
+      {...rest}
+    >
       {children}
     </div>
   );
@@ -40,10 +50,17 @@ export function Section({
 }
 
 /** Hides the dividers touching a hovered row so its rounded highlight reads cleanly. */
-export const rowItem = 'transition-[border-color] duration-150 hover:border-transparent [&:has(+li:hover)]:border-transparent';
+export const rowItem =
+  "transition-[border-color] duration-150 hover:border-transparent [&:has(+li:hover)]:border-transparent";
 
-export function List({ children, className }: { children: ReactNode; className?: string }) {
-  return <ul className={cx('divide-y divide-line', className)}>{children}</ul>;
+export function List({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <ul className={cx("divide-y divide-line", className)}>{children}</ul>;
 }
 
 /** A tappable row: name on the left, value or status on the right. Status notes carry an icon so they never rely on color alone. */
@@ -55,7 +72,7 @@ export function ListRow({
   sub,
   value,
   note,
-  tone = 'neutral',
+  tone = "neutral",
   icon: Icon,
 }: {
   href: string;
@@ -84,14 +101,25 @@ export function ListRow({
       >
         {leading}
         <span className="min-w-0 flex-1">
-          <span className="block font-medium leading-snug text-ink">{title}</span>
-          {sub && <span className="block truncate text-sm text-ink-3">{sub}</span>}
+          <span className="block font-medium leading-snug text-ink">
+            {title}
+          </span>
+          {sub && (
+            <span className="block truncate text-sm text-ink-3">{sub}</span>
+          )}
         </span>
         {(value || note) && (
           <span className="flex max-w-[55%] shrink-0 flex-col items-end text-right">
-            {value && <span className="tnum font-medium text-ink">{value}</span>}
+            {value && (
+              <span className="tnum font-medium text-ink">{value}</span>
+            )}
             {note && (
-              <span className={cx('inline-flex items-baseline gap-1 [&>svg]:self-center text-sm', Icon ? cx('font-medium', toneText[tone]) : 'text-ink-3')}>
+              <span
+                className={cx(
+                  "inline-flex items-baseline gap-1 [&>svg]:self-center text-sm",
+                  Icon ? cx("font-medium", toneText[tone]) : "text-ink-3",
+                )}
+              >
                 {Icon && <Icon className="size-4 shrink-0" aria-hidden />}
                 {note}
               </span>
@@ -104,9 +132,21 @@ export function ListRow({
 }
 
 /** "See all ›" link for a Section's action slot. */
-export function HeaderLink({ href, children = 'See all', label }: { href: string; children?: ReactNode; label?: string }) {
+export function HeaderLink({
+  href,
+  children = "See all",
+  label,
+}: {
+  href: string;
+  children?: ReactNode;
+  label?: string;
+}) {
   return (
-    <a href={href} aria-label={label} className="inline-flex min-h-11 items-center gap-0.5 rounded-lg px-2 text-sm font-medium text-accent hover:bg-sunken">
+    <a
+      href={href}
+      aria-label={label}
+      className="inline-flex min-h-11 items-center gap-0.5 rounded-lg px-2 text-sm font-medium text-accent hover:bg-sunken"
+    >
       {children}
       <ChevronRight className="size-4" aria-hidden />
     </a>

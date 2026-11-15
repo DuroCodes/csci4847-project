@@ -1,9 +1,9 @@
-import { Send } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { Button } from '../ui/button';
-import { Dialog } from '../ui/dialog';
-import { TextArea, TextField } from '../ui/fields';
-import { OrgMark } from '../ui/misc';
+import { Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Button } from "../ui/button";
+import { Dialog } from "../ui/dialog";
+import { TextArea, TextField } from "../ui/fields";
+import { OrgMark } from "../ui/misc";
 
 /** Mock secure-message composer. Nothing is actually sent. */
 export function MessageDialog({
@@ -39,7 +39,7 @@ export function MessageDialog({
 
   const send = () => {
     if (body.trim().length < 10) {
-      setError('Add a short message so your care team knows what you need.');
+      setError("Add a short message so your care team knows what you need.");
       return;
     }
     setSending(true);
@@ -59,8 +59,13 @@ export function MessageDialog({
           <Button variant="secondary" onClick={onClose}>
             Cancel
           </Button>
-          <Button variant="primary" onClick={send} loading={sending} icon={!sending && <Send className="size-4" aria-hidden />}>
-            {sending ? 'Sending…' : 'Send message'}
+          <Button
+            variant="primary"
+            onClick={send}
+            loading={sending}
+            icon={!sending && <Send className="size-4" aria-hidden />}
+          >
+            {sending ? "Sending…" : "Send message"}
           </Button>
         </>
       }
@@ -73,7 +78,11 @@ export function MessageDialog({
             <p className="font-medium text-ink">{to}</p>
           </div>
         </div>
-        <TextField label="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} />
+        <TextField
+          label="Subject"
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+        />
         <TextArea
           label="Message"
           rows={7}

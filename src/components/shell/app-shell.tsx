@@ -10,15 +10,15 @@ import {
   Settings,
   TriangleAlert,
   type LucideIcon,
-} from 'lucide-react';
-import { useEffect, type ReactNode } from 'react';
-import { cx, plural } from '../../lib/format';
-import { connectionSummary } from '../../lib/selectors';
-import { useAppState } from '../../lib/store';
-import type { ScreenId } from '../../lib/types';
-import { Logo } from './logo';
-import { ProfileMenu } from './profile-menu';
-import { SignedOut } from './signed-out';
+} from "lucide-react";
+import { useEffect, type ReactNode } from "react";
+import { cx, plural } from "../../lib/format";
+import { connectionSummary } from "../../lib/selectors";
+import { useAppState } from "../../lib/store";
+import type { ScreenId } from "../../lib/types";
+import { Logo } from "./logo";
+import { ProfileMenu } from "./profile-menu";
+import { SignedOut } from "./signed-out";
 
 interface NavItem {
   id: ScreenId;
@@ -29,29 +29,60 @@ interface NavItem {
 }
 
 const sidebarNav: NavItem[] = [
-  { id: 'home', label: 'Home', href: '/', icon: House },
-  { id: 'appointments', label: 'Appointments', href: '/appointments', icon: CalendarDays },
-  { id: 'medications', label: 'Medications', href: '/medications', icon: Pill },
-  { id: 'records', label: 'Health records', href: '/records', icon: ClipboardList },
-  { id: 'billing', label: 'Billing & insurance', href: '/billing', icon: Receipt },
-  { id: 'connections', label: 'Connections', href: '/connections', icon: Link2 },
+  { id: "home", label: "Home", href: "/", icon: House },
+  {
+    id: "appointments",
+    label: "Appointments",
+    href: "/appointments",
+    icon: CalendarDays,
+  },
+  { id: "medications", label: "Medications", href: "/medications", icon: Pill },
+  {
+    id: "records",
+    label: "Health records",
+    href: "/records",
+    icon: ClipboardList,
+  },
+  {
+    id: "billing",
+    label: "Billing & insurance",
+    href: "/billing",
+    icon: Receipt,
+  },
+  {
+    id: "connections",
+    label: "Connections",
+    href: "/connections",
+    icon: Link2,
+  },
 ];
 
 const bottomNav: NavItem[] = [
-  { id: 'home', label: 'Home', href: '/', icon: House },
-  { id: 'records', label: 'Records', href: '/records', icon: ClipboardList },
-  { id: 'medications', label: 'Medications', href: '/medications', icon: Pill },
-  { id: 'billing', label: 'Billing', href: '/billing', icon: Receipt },
-  { id: 'more', label: 'More', href: '/more', icon: Ellipsis },
+  { id: "home", label: "Home", href: "/", icon: House },
+  { id: "records", label: "Records", href: "/records", icon: ClipboardList },
+  { id: "medications", label: "Medications", href: "/medications", icon: Pill },
+  { id: "billing", label: "Billing", href: "/billing", icon: Receipt },
+  { id: "more", label: "More", href: "/more", icon: Ellipsis },
 ];
 
-const moreScreens: ScreenId[] = ['more', 'appointments', 'connections', 'notifications', 'settings'];
+const moreScreens: ScreenId[] = [
+  "more",
+  "appointments",
+  "connections",
+  "notifications",
+  "settings",
+];
 
 function Brand() {
   return (
-    <a href="/" className="inline-flex min-h-11 items-center gap-2.5 rounded-lg pr-2">
+    <a
+      href="/"
+      className="inline-flex min-h-11 items-center gap-2.5 rounded-lg pr-2"
+    >
       <Logo className="size-6" />
-      <span className="text-lg font-semibold leading-none tracking-tight text-ink">Tessera</span>
+      <span className="text-lg font-semibold leading-none tracking-tight text-ink">
+        Tessera
+      </span>
     </a>
   );
 }
@@ -61,13 +92,19 @@ const usePreferenceAttributes = () => {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.text = prefs.textSize;
-    root.dataset.motion = prefs.reduceMotion ? 'reduce' : 'auto';
-    root.dataset.contrast = prefs.highContrast ? 'more' : 'normal';
+    root.dataset.motion = prefs.reduceMotion ? "reduce" : "auto";
+    root.dataset.contrast = prefs.highContrast ? "more" : "normal";
     root.dataset.theme = prefs.theme;
   }, [prefs.textSize, prefs.reduceMotion, prefs.highContrast, prefs.theme]);
 };
 
-export function AppShell({ screen, children }: { screen: ScreenId; children: ReactNode }) {
+export function AppShell({
+  screen,
+  children,
+}: {
+  screen: ScreenId;
+  children: ReactNode;
+}) {
   const s = useAppState();
   usePreferenceAttributes();
   const conn = connectionSummary(s);
@@ -80,11 +117,18 @@ export function AppShell({ screen, children }: { screen: ScreenId; children: Rea
       unread={s.notifications.filter((n) => !n.read).length}
       profile={(placement) => <ProfileMenu placement={placement} />}
       accounts={
-        <a href="/connections" className="block rounded-lg px-2.5 py-2 text-sm hover:bg-sunken">
-          <span className="block font-medium text-ink">{plural(conn.count, 'account')} connected</span>
+        <a
+          href="/connections"
+          className="block rounded-lg px-2.5 py-2 text-sm hover:bg-sunken"
+        >
+          <span className="block font-medium text-ink">
+            {plural(conn.count, "account")} connected
+          </span>
           {conn.issues.length > 0 ? (
             <span className="mt-0.5 inline-flex items-baseline gap-1 [&>svg]:self-center text-warn">
-              <TriangleAlert className="size-3.5" aria-hidden /> {conn.issues.length} need{conn.issues.length === 1 ? 's' : ''} attention
+              <TriangleAlert className="size-3.5" aria-hidden />{" "}
+              {conn.issues.length} need{conn.issues.length === 1 ? "s" : ""}{" "}
+              attention
             </span>
           ) : (
             <span className="text-ink-3">All syncing normally</span>
@@ -106,7 +150,12 @@ export function StaticShell({ screen }: { screen: ScreenId }) {
     <ShellFrame
       screen={screen}
       profile={(placement) => (
-        <div className={cx('flex min-h-11 items-center', placement === 'up' ? 'px-2 py-1.5' : 'px-1')}>
+        <div
+          className={cx(
+            "flex min-h-11 items-center",
+            placement === "up" ? "px-2 py-1.5" : "px-1",
+          )}
+        >
           <span className="size-9 rounded-full bg-sunken" />
         </div>
       )}
@@ -119,11 +168,17 @@ interface ShellFrameProps {
   screen: ScreenId;
   unread?: number;
   accounts: ReactNode;
-  profile: (placement: 'up' | 'down') => ReactNode;
+  profile: (placement: "up" | "down") => ReactNode;
   children?: ReactNode;
 }
 
-function ShellFrame({ screen, unread = 0, accounts, profile, children }: ShellFrameProps) {
+function ShellFrame({
+  screen,
+  unread = 0,
+  accounts,
+  profile,
+  children,
+}: ShellFrameProps) {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
       <a
@@ -150,20 +205,33 @@ function ShellFrame({ screen, unread = 0, accounts, profile, children }: ShellFr
           <ul className="space-y-0.5">
             <li>
               <SidebarLink
-                item={{ id: 'notifications', label: 'Notifications', href: '/notifications', icon: Bell }}
-                active={screen === 'notifications'}
+                item={{
+                  id: "notifications",
+                  label: "Notifications",
+                  href: "/notifications",
+                  icon: Bell,
+                }}
+                active={screen === "notifications"}
                 count={unread}
                 countLabel="unread"
               />
             </li>
             <li>
-              <SidebarLink item={{ id: 'settings', label: 'Settings', href: '/settings', icon: Settings }} active={screen === 'settings'} />
+              <SidebarLink
+                item={{
+                  id: "settings",
+                  label: "Settings",
+                  href: "/settings",
+                  icon: Settings,
+                }}
+                active={screen === "settings"}
+              />
             </li>
           </ul>
         </nav>
         <div className="space-y-3 border-t border-line pt-3">
           {accounts}
-          {profile('up')}
+          {profile("up")}
         </div>
       </aside>
 
@@ -175,8 +243,10 @@ function ShellFrame({ screen, unread = 0, accounts, profile, children }: ShellFr
             <a
               href="/notifications"
               className="relative inline-flex size-11 items-center justify-center rounded-lg text-ink-2 hover:bg-sunken hover:text-ink"
-              aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}
-              aria-current={screen === 'notifications' ? 'page' : undefined}
+              aria-label={
+                unread ? `Notifications, ${unread} unread` : "Notifications"
+              }
+              aria-current={screen === "notifications" ? "page" : undefined}
             >
               <Bell className="size-[1.375rem]" aria-hidden />
               {unread > 0 && (
@@ -185,16 +255,21 @@ function ShellFrame({ screen, unread = 0, accounts, profile, children }: ShellFr
                 </span>
               )}
             </a>
-            {profile('down')}
+            {profile("down")}
           </div>
         </header>
 
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 pb-32 pt-6 outline-none sm:px-6 lg:px-10 lg:pb-16 lg:pt-10">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-5xl px-4 pb-32 pt-6 outline-none sm:px-6 lg:px-10 lg:pb-16 lg:pt-10"
+        >
           {children && (
             <>
               {children}
               <p className="mt-16 max-w-2xl text-xs text-ink-3">
-                Tessera is a prototype. All people, organizations, and records are fictional.
+                Tessera is a prototype. All people, organizations, and records
+                are fictional.
               </p>
             </>
           )}
@@ -202,22 +277,32 @@ function ShellFrame({ screen, unread = 0, accounts, profile, children }: ShellFr
       </div>
 
       {/* Mobile bottom navigation */}
-      <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-canvas/80 backdrop-blur-md lg:hidden">
+      <nav
+        aria-label="Main"
+        className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-canvas/80 backdrop-blur-md lg:hidden"
+      >
         <ul className="mx-auto grid max-w-xl grid-cols-5">
           {bottomNav.map((item) => {
-            const active = item.id === 'more' ? moreScreens.includes(screen) : screen === item.id;
+            const active =
+              item.id === "more"
+                ? moreScreens.includes(screen)
+                : screen === item.id;
             const Icon = item.icon;
             return (
               <li key={item.id}>
                 <a
                   href={item.href}
-                  aria-current={active ? 'page' : undefined}
+                  aria-current={active ? "page" : undefined}
                   className={cx(
-                    'flex min-h-[3.75rem] flex-col items-center justify-center gap-1 px-1 text-[0.6875rem] font-medium leading-none',
-                    active ? 'text-ink' : 'text-ink-3 hover:text-ink',
+                    "flex min-h-[3.75rem] flex-col items-center justify-center gap-1 px-1 text-[0.6875rem] font-medium leading-none",
+                    active ? "text-ink" : "text-ink-3 hover:text-ink",
                   )}
                 >
-                  <Icon className="size-6" strokeWidth={active ? 2.25 : 1.75} aria-hidden />
+                  <Icon
+                    className="size-6"
+                    strokeWidth={active ? 2.25 : 1.75}
+                    aria-hidden
+                  />
                   <span>{item.label}</span>
                 </a>
               </li>
@@ -229,18 +314,34 @@ function ShellFrame({ screen, unread = 0, accounts, profile, children }: ShellFr
   );
 }
 
-function SidebarLink({ item, active, count, countLabel }: { item: NavItem; active: boolean; count?: number; countLabel?: string }) {
+function SidebarLink({
+  item,
+  active,
+  count,
+  countLabel,
+}: {
+  item: NavItem;
+  active: boolean;
+  count?: number;
+  countLabel?: string;
+}) {
   const Icon = item.icon;
   return (
     <a
       href={item.href}
-      aria-current={active ? 'page' : undefined}
+      aria-current={active ? "page" : undefined}
       className={cx(
-        'flex min-h-11 items-center gap-3 rounded-lg px-2.5 text-sm font-medium transition-colors',
-        active ? 'bg-sunken text-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink',
+        "flex min-h-11 items-center gap-3 rounded-lg px-2.5 text-sm font-medium transition-colors",
+        active
+          ? "bg-sunken text-ink"
+          : "text-ink-2 hover:bg-sunken hover:text-ink",
       )}
     >
-      <Icon className="size-[1.125rem] shrink-0" strokeWidth={active ? 2.25 : 1.75} aria-hidden />
+      <Icon
+        className="size-[1.125rem] shrink-0"
+        strokeWidth={active ? 2.25 : 1.75}
+        aria-hidden
+      />
       <span className="flex-1 truncate">{item.label}</span>
       {!!count && (
         <span className="tnum text-xs text-ink-3">

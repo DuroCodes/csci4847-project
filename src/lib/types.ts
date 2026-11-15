@@ -1,19 +1,21 @@
 export type ScreenId =
-  | 'home'
-  | 'medications'
-  | 'records'
-  | 'appointments'
-  | 'billing'
-  | 'connections'
-  | 'notifications'
-  | 'settings'
-  | 'more';
+  | "home"
+  | "medications"
+  | "records"
+  | "appointments"
+  | "billing"
+  | "connections"
+  | "notifications"
+  | "settings"
+  | "more";
 
-export type Tone = 'neutral' | 'info' | 'success' | 'warn' | 'danger' | 'accent';
+export type Tone =
+  "neutral" | "info" | "success" | "warn" | "danger" | "accent";
 
 /* ── Organizations & connections ─────────────────────────────── */
 
-export type OrgCategory = 'hospital' | 'clinic' | 'pharmacy' | 'insurance' | 'lab-imaging' | 'billing';
+export type OrgCategory =
+  "hospital" | "clinic" | "pharmacy" | "insurance" | "lab-imaging" | "billing";
 
 export interface Organization {
   id: string;
@@ -29,7 +31,7 @@ export interface Organization {
   billingPhone?: string;
   portalName: string;
   /** Simulated result when a patient tries to connect */
-  outcome: 'success' | 'unavailable' | 'credentials';
+  outcome: "success" | "unavailable" | "credentials";
   shares: string[];
   sampleRecords: SampleRecord[];
 }
@@ -38,10 +40,11 @@ export interface SampleRecord {
   title: string;
   detail: string;
   date: string;
-  category: RecordCategory | 'pharmacy' | 'billing';
+  category: RecordCategory | "pharmacy" | "billing";
 }
 
-export type ConnectionStatus = 'connected' | 'needs-reauth' | 'syncing' | 'error' | 'disconnected';
+export type ConnectionStatus =
+  "connected" | "needs-reauth" | "syncing" | "error" | "disconnected";
 
 export interface Connection {
   orgId: string;
@@ -54,13 +57,13 @@ export interface Connection {
 
 /* ── Medications ─────────────────────────────────────────────── */
 
-export type MedVerification = 'conflict' | 'reconciled' | 'incomplete';
+export type MedVerification = "conflict" | "reconciled" | "incomplete";
 
 export interface MedSource {
   id: string;
   orgId: string;
   label: string;
-  kind: 'action-plan' | 'medication-list' | 'pharmacy-label';
+  kind: "action-plan" | "medication-list" | "pharmacy-label";
   author: string;
   updated: string;
   dose: string;
@@ -68,7 +71,7 @@ export interface MedSource {
   instruction: string;
   note?: string;
   /** Whether the source came through a connected portal or was entered by the patient */
-  via: 'connected' | 'entered-by-you';
+  via: "connected" | "entered-by-you";
   original: string;
 }
 
@@ -92,7 +95,7 @@ export interface Medication {
   prescriber: string;
   prescriberRole: string;
   orgId: string;
-  status: 'active' | 'discontinued';
+  status: "active" | "discontinued";
   verification: MedVerification;
   updated: string;
   sources: MedSource[];
@@ -102,7 +105,7 @@ export interface Medication {
   history: { date: string; text: string }[];
 }
 
-export type DiscrepancyStatus = 'needs-review' | 'contacted' | 'confirmed';
+export type DiscrepancyStatus = "needs-review" | "contacted" | "confirmed";
 
 export interface DiscrepancyState {
   status: DiscrepancyStatus;
@@ -116,15 +119,15 @@ export interface DiscrepancyState {
 /* ── Health records ──────────────────────────────────────────── */
 
 export type RecordCategory =
-  | 'lab'
-  | 'condition'
-  | 'note'
-  | 'immunization'
-  | 'procedure'
-  | 'allergy'
-  | 'visit';
+  | "lab"
+  | "condition"
+  | "note"
+  | "immunization"
+  | "procedure"
+  | "allergy"
+  | "visit";
 
-export type ResultFlag = 'high' | 'low' | 'normal';
+export type ResultFlag = "high" | "low" | "normal";
 
 export interface LabResult {
   name: string;
@@ -158,7 +161,7 @@ export interface HealthRecord {
 
 /* ── Appointments ────────────────────────────────────────────── */
 
-export type AppointmentKind = 'confirmed' | 'requested' | 'reminder';
+export type AppointmentKind = "confirmed" | "requested" | "reminder";
 
 export interface Appointment {
   id: string;
@@ -169,10 +172,10 @@ export interface Appointment {
   orgId?: string;
   start?: string;
   durationMin?: number;
-  mode?: 'in-person' | 'telehealth';
+  mode?: "in-person" | "telehealth";
   location?: { name: string; address: string; detail?: string };
   prep: string[];
-  checkIn?: 'available' | 'not-yet';
+  checkIn?: "available" | "not-yet";
   checkInNote?: string;
   reason?: string;
   requestedOn?: string;
@@ -187,7 +190,7 @@ export interface AppointmentState {
   checkedIn?: boolean;
   prepDone: number[];
   questions: string[];
-  changeRequested?: 'reschedule' | 'cancel';
+  changeRequested?: "reschedule" | "cancel";
 }
 
 /* ── Billing ─────────────────────────────────────────────────── */
@@ -199,7 +202,7 @@ export interface ClaimLine {
   allowed: number;
   paid: number;
   patient: number;
-  status: 'paid' | 'denied' | 'pending';
+  status: "paid" | "denied" | "pending";
   remark?: string;
 }
 
@@ -209,7 +212,7 @@ export interface Claim {
   submitted: string;
   processed?: string;
   expectedBy?: string;
-  status: 'pending' | 'paid' | 'partially-denied' | 'denied';
+  status: "pending" | "paid" | "partially-denied" | "denied";
   billed: number;
   allowed?: number;
   insurancePaid?: number;
@@ -227,12 +230,12 @@ export interface Claim {
   estimate?: string;
 }
 
-export type BillStatus = 'due' | 'paid' | 'needs-review' | 'disputed';
+export type BillStatus = "due" | "paid" | "needs-review" | "disputed";
 
 export interface Bill {
   orgId: string;
   orgName?: string;
-  via: 'connected' | 'manual';
+  via: "connected" | "manual";
   addedOn?: string;
   statementDate: string;
   account: string;
@@ -252,7 +255,15 @@ export interface TimelineEvent {
   date: string;
   title: string;
   detail: string;
-  kind: 'service' | 'claim' | 'decision' | 'eob' | 'bill' | 'you' | 'payment' | 'authorization';
+  kind:
+    | "service"
+    | "claim"
+    | "decision"
+    | "eob"
+    | "bill"
+    | "you"
+    | "payment"
+    | "authorization";
 }
 
 export interface Dispute {
@@ -297,8 +308,8 @@ export interface CaseOverride {
 
 export interface AppNotification {
   id: string;
-  kind: 'medication' | 'lab' | 'appointment' | 'claim' | 'bill' | 'connection';
-  priority: 'attention' | 'update';
+  kind: "medication" | "lab" | "appointment" | "claim" | "bill" | "connection";
+  priority: "attention" | "update";
   title: string;
   body: string;
   date: string;
@@ -307,11 +318,11 @@ export interface AppNotification {
 }
 
 export interface Preferences {
-  theme: 'system' | 'light' | 'dark';
-  textSize: 'default' | 'large' | 'larger';
+  theme: "system" | "light" | "dark";
+  textSize: "default" | "large" | "larger";
   reduceMotion: boolean;
   highContrast: boolean;
-  notify: Record<AppNotification['kind'], boolean>;
+  notify: Record<AppNotification["kind"], boolean>;
   channels: { push: boolean; email: boolean; sms: boolean };
 }
 

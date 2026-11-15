@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 
   /* Neutral zinc scale. Every color is light-dark(light, dark); html's color-scheme picks the side. */
   --color-canvas: light-dark(oklch(100% 0 0), oklch(14.1% 0.005 286));
@@ -16,41 +18,76 @@
 
   /* One accent, used for links, progress, and selection. Primary buttons use ink. */
   --color-accent: light-dark(oklch(50.8% 0.118 165.6), oklch(76.5% 0.177 163));
-  --color-accent-strong: light-dark(oklch(43.2% 0.095 166), oklch(84.5% 0.143 164));
+  --color-accent-strong: light-dark(
+    oklch(43.2% 0.095 166),
+    oklch(84.5% 0.143 164)
+  );
   --color-accent-soft: light-dark(oklch(97.9% 0.021 166), oklch(26% 0.05 165));
-  --color-accent-line: light-dark(oklch(90.5% 0.093 164), oklch(43.2% 0.095 166));
+  --color-accent-line: light-dark(
+    oklch(90.5% 0.093 164),
+    oklch(43.2% 0.095 166)
+  );
 
   /* Status tones, always paired with an icon and words */
   --color-warn: light-dark(oklch(47.3% 0.137 46.2), oklch(82.8% 0.189 84.4));
   --color-warn-soft: light-dark(oklch(98.7% 0.022 95.3), oklch(26% 0.04 70));
-  --color-warn-line: light-dark(oklch(92.4% 0.12 95.7), oklch(47.3% 0.137 46.2));
+  --color-warn-line: light-dark(
+    oklch(92.4% 0.12 95.7),
+    oklch(47.3% 0.137 46.2)
+  );
   --color-danger: light-dark(oklch(50.5% 0.213 27.5), oklch(70.4% 0.191 22.2));
-  --color-danger-soft: light-dark(oklch(97.1% 0.013 17.4), oklch(25.8% 0.06 22));
-  --color-danger-line: light-dark(oklch(88.5% 0.062 18.3), oklch(44.4% 0.177 26.9));
+  --color-danger-soft: light-dark(
+    oklch(97.1% 0.013 17.4),
+    oklch(25.8% 0.06 22)
+  );
+  --color-danger-line: light-dark(
+    oklch(88.5% 0.062 18.3),
+    oklch(44.4% 0.177 26.9)
+  );
   --color-success: light-dark(oklch(50.8% 0.118 165.6), oklch(76.5% 0.177 163));
   --color-success-soft: light-dark(oklch(97.9% 0.021 166), oklch(26% 0.05 165));
-  --color-success-line: light-dark(oklch(90.5% 0.093 164), oklch(43.2% 0.095 166));
+  --color-success-line: light-dark(
+    oklch(90.5% 0.093 164),
+    oklch(43.2% 0.095 166)
+  );
   --color-info: light-dark(oklch(48.8% 0.217 264), oklch(70.7% 0.165 254.6));
   --color-info-soft: light-dark(oklch(97% 0.014 254.6), oklch(26% 0.06 260));
-  --color-info-line: light-dark(oklch(88.2% 0.059 254.1), oklch(42.4% 0.181 265.6));
+  --color-info-line: light-dark(
+    oklch(88.2% 0.059 254.1),
+    oklch(42.4% 0.181 265.6)
+  );
 
   --color-focus: light-dark(oklch(54.6% 0.245 262.9), oklch(70.7% 0.165 254.6));
   --color-scrim: light-dark(oklch(14.1% 0.005 286 / 0.4), oklch(0% 0 0 / 0.6));
 
   --shadow-card: 0 1px 2px light-dark(oklch(0% 0 0 / 0.05), oklch(0% 0 0 / 0.3));
-  --shadow-pop: 0 10px 30px -10px light-dark(oklch(0% 0 0 / 0.2), oklch(0% 0 0 / 0.6)), 0 2px 6px light-dark(oklch(0% 0 0 / 0.05), oklch(0% 0 0 / 0.3));
+  --shadow-pop:
+    0 10px 30px -10px light-dark(oklch(0% 0 0 / 0.2), oklch(0% 0 0 / 0.6)),
+    0 2px 6px light-dark(oklch(0% 0 0 / 0.05), oklch(0% 0 0 / 0.3));
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-rise-in: rise-in 200ms var(--ease-out);
   --animate-sheet-in: sheet-in 240ms var(--ease-out);
 
   @keyframes rise-in {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
   @keyframes sheet-in {
-    from { opacity: 0.4; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0.4;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
@@ -63,11 +100,19 @@
     overflow-x: clip;
     scrollbar-gutter: stable;
   }
-  html[data-text="large"] { font-size: 112.5%; }
-  html[data-text="larger"] { font-size: 125%; }
+  html[data-text="large"] {
+    font-size: 112.5%;
+  }
+  html[data-text="larger"] {
+    font-size: 125%;
+  }
 
-  html[data-theme="light"] { color-scheme: light; }
-  html[data-theme="dark"] { color-scheme: dark; }
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
 
   html[data-contrast="more"] {
     --color-ink-2: light-dark(oklch(21% 0.006 286), oklch(96% 0 0));
@@ -78,7 +123,10 @@
 
   /* Organization monograms: a tint of each org's hue, set via --hue */
   .org-tint {
-    background: light-dark(oklch(95% 0.025 var(--hue)), oklch(30% 0.04 var(--hue)));
+    background: light-dark(
+      oklch(95% 0.025 var(--hue)),
+      oklch(30% 0.04 var(--hue))
+    );
     color: light-dark(oklch(38% 0.08 var(--hue)), oklch(88% 0.06 var(--hue)));
   }
 
@@ -89,31 +137,62 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; min-width: 0; letter-spacing: -0.015em; }
-  p { text-wrap: pretty; }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    letter-spacing: -0.015em;
+  }
+  p {
+    text-wrap: pretty;
+  }
 
   :focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
-  button:not(:disabled), [role="button"], summary, label[for] { cursor: pointer; }
-  summary { list-style: none; }
-  summary::-webkit-details-marker { display: none; }
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
 
-  dialog::backdrop { background: var(--color-scrim); }
-  dialog[open] { animation: var(--animate-sheet-in); }
+  dialog::backdrop {
+    background: var(--color-scrim);
+  }
+  dialog[open] {
+    animation: var(--animate-sheet-in);
+  }
 
-  ::selection { background: var(--color-accent-soft); color: var(--color-ink); }
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
 }
 
 @layer utilities {
-  .tnum { font-variant-numeric: tabular-nums; }
-  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
