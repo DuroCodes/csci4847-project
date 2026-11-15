@@ -202,8 +202,8 @@ function ConnectionDetail({ conn, onBack, onRefresh, onReconnect }: { conn: Conn
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
           {conn.status === 'connected' || syncing ? (
-            <Button variant="secondary" disabled={syncing} loading={syncing} icon={!syncing && <RefreshCw className="size-4" aria-hidden />} onClick={onRefresh}>
-              {syncing ? 'Syncing…' : 'Refresh now'}
+            <Button variant="secondary" disabled={syncing} loading={syncing} icon={<RefreshCw className="size-4" aria-hidden />} onClick={onRefresh}>
+              Refresh now
             </Button>
           ) : (
             <Button variant="primary" onClick={onReconnect}>

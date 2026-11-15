@@ -1,6 +1,6 @@
 import { Bell, ChevronDown, Link2, LogOut, Settings, UserRound } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { ageFrom, cx, fullDate } from '../../lib/format';
+import { cx } from '../../lib/format';
 import { actions, useAppState } from '../../lib/store';
 
 export function Avatar({ size = 'md' }: { size?: 'md' | 'lg' }) {
@@ -96,9 +96,7 @@ export function ProfileMenu({ placement }: { placement: 'up' | 'down' }) {
             <Avatar />
             <div className="min-w-0">
               <p className="truncate font-medium text-ink">{name}</p>
-              <p className="text-sm text-ink-3">
-                Age {ageFrom(profile.dob)} · Born {fullDate(profile.dob)}
-              </p>
+              <p className="truncate text-sm text-ink-3">{profile.email}</p>
             </div>
           </div>
           <ul className="border-t border-line pt-1.5">

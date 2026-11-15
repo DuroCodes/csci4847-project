@@ -7,6 +7,7 @@ import {
   EyeOff,
   Hospital,
   Landmark,
+  LoaderCircle,
   Lock,
   Microscope,
   PencilOff,
@@ -377,12 +378,9 @@ export function AddConnectionFlow({ open, onClose, start }: { open: boolean; onC
                 error={fieldErrors.p}
                 disabled={step === 'verifying'}
               />
-              <p className="text-sm text-ink-3">
-                Any username and password will work.
-                {org.outcome === 'credentials' && attempts === 0 && ' This portal rejects the first attempt so you can see the error state.'}
-              </p>
-              <Button type="submit" variant="primary" block loading={step === 'verifying'}>
-                {step === 'verifying' ? 'Signing in…' : 'Sign in and allow access'}
+              <Button type="submit" variant="primary" block disabled={step === 'verifying'} aria-busy={step === 'verifying' || undefined} className="relative">
+                {step === 'verifying' && <LoaderCircle className="absolute left-4 size-4 animate-spin" aria-hidden />}
+                Sign in and allow access
               </Button>
             </div>
           </div>
@@ -414,16 +412,18 @@ export function AddConnectionFlow({ open, onClose, start }: { open: boolean; onC
               const current = phase === i;
               return (
                 <li key={p} className="flex items-center gap-3">
-                  {done ? (
-                    <span className="inline-flex size-6 items-center justify-center rounded-full bg-ink text-canvas">
-                      <Check className="size-3.5" aria-hidden />
-                    </span>
-                  ) : current ? (
-                    <Spinner />
-                  ) : (
-                    <span className="size-6 rounded-full border-2 border-line-strong" aria-hidden />
-                  )}
-                  <span className={cx('text-sm', done ? 'text-ink' : current ? 'font-medium text-ink' : 'text-ink-3')}>
+                  <span className="inline-flex size-6 shrink-0 items-center justify-center">
+                    {done ? (
+                      <span className="inline-flex size-6 items-center justify-center rounded-full bg-ink text-canvas">
+                        <Check className="size-3.5" aria-hidden />
+                      </span>
+                    ) : current ? (
+                      <Spinner className="[&_svg]:size-6" />
+                    ) : (
+                      <span className="size-6 rounded-full border-2 border-line-strong" aria-hidden />
+                    )}
+                  </span>
+                  <span className={cx('text-sm', done || current ? 'text-ink' : 'text-ink-3')}>
                     {p}
                     <span className="sr-only">{done ? ' — done' : current ? ' — in progress' : ''}</span>
                   </span>

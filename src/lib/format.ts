@@ -70,15 +70,6 @@ export const greeting = () => {
   return 'Good evening';
 };
 
-export const ageFrom = (dob: string) => {
-  const now = demoNow();
-  const birth = toDate(dob);
-  let age = now.getUTCFullYear() - birth.getUTCFullYear();
-  const m = now.getUTCMonth() - birth.getUTCMonth();
-  if (m < 0 || (m === 0 && now.getUTCDate() < birth.getUTCDate())) age--;
-  return age;
-};
-
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
