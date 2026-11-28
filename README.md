@@ -4,6 +4,9 @@ A mobile-first prototype that brings records, medications, appointments, and bil
 
 ## Run it
 
+> [!NOTE]
+> You need [bun](http://bun.sh/) installed to run this.
+
 ```sh
 bun install
 bun dev        # http://localhost:4321
